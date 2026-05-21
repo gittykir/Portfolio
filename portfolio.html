@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brian Kamau | Web Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --card: #1c1c1c;
+      --border: #2a2a2a;
+      --accent: #c8a96e;
+      --accent-dim: rgba(200,169,110,0.15);
+      --text: #f0ece4;
+      --muted: #888;
+      --green: #25D366;
+      --green-dim: rgba(37,211,102,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    header {
+      position: relative;
+      padding: 80px 24px 60px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(200,169,110,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s forwards;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--text);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+
+    header h1 span { color: var(--accent); }
+
+    header p {
+      margin-top: 16px;
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin-inline: auto;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.35s forwards;
+    }
+
+    /* ── PRICE BADGE ── */
+    .price-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(200,169,110,0.4);
+      border-radius: 12px;
+      padding: 10px 22px;
+      margin-top: 28px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.45s forwards;
+    }
+
+    .price-badge .price-icon { font-size: 1.2rem; }
+
+    .price-badge .price-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .price-badge .price-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 16px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    /* ── SECTION ── */
+    section { padding: 64px 24px; max-width: 960px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 40px;
+      line-height: 1.2;
+    }
+
+    .section-title span { color: var(--accent); }
+
+    /* ── PORTFOLIO GRID ── */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform 0.3s ease, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 48px rgba(200,169,110,0.1);
+    }
+
+    .project-card:hover .card-arrow { transform: translate(3px, -3px); }
+
+    .card-header {
+      padding: 28px 28px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(200,169,110,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .card-arrow {
+      font-size: 1.1rem;
+      color: var(--accent);
+      transition: transform 0.25s;
+      margin-top: 4px;
+    }
+
+    .card-body { padding: 0 28px 28px; }
+
+    .card-category {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .card-footer {
+      padding: 14px 28px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-footer::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    #contact section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      #contact section { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    .contact-info .section-title { margin-bottom: 12px; }
+
+    .contact-info p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .contact-actions { display: flex; flex-direction: column; gap: 14px; }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 24px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp {
+      background: var(--green-dim);
+      border-color: rgba(37,211,102,0.3);
+      color: #4ade80;
+    }
+
+    .btn-whatsapp:hover {
+      background: rgba(37,211,102,0.2);
+      border-color: var(--green);
+      transform: translateX(4px);
+    }
+
+    .btn-call {
+      background: var(--accent-dim);
+      border-color: rgba(200,169,110,0.3);
+      color: var(--accent);
+    }
+
+    .btn-call:hover {
+      background: rgba(200,169,110,0.25);
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .btn-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      background: rgba(255,255,255,0.05);
+      flex-shrink: 0;
+    }
+
+    .btn-text { display: flex; flex-direction: column; gap: 1px; }
+    .btn-text span:first-child { font-size: 0.75rem; opacity: 0.7; font-weight: 300; }
+    .btn-text span:last-child { font-size: 1rem; font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer span { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="tag">Brian Kamau · Portfolio</div>
+    <h1>Brian <span>Kamau</span></h1>
+    <p>Clean, functional websites crafted for Kenyan businesses — ready to launch and grow.</p>
+    <div class="price-badge">
+      <span class="price-icon">💻</span>
+      <span class="price-text">Professional website</span>
+      <span class="price-amount">KES 1,000</span>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- PORTFOLIO -->
+  <div id="portfolio">
+    <section>
+      <p class="section-label fade-up">Work</p>
+      <h2 class="section-title fade-up">Featured <span>Projects</span></h2>
+
+      <div class="portfolio-grid">
+
+        <!-- Card 1 -->
+        <a href="https://gittykir.github.io/Urbanfix-plumbers/" target="_blank" rel="noopener" class="project-card fade-up">
+          <div class="card-header">
+            <div class="card-icon">🔧</div>
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="card-body">
+            <p class="card-category">Home Services</p>
+            <h3 class="card-name">Urban Fix Plumbers</h3>
+            <p class="card-desc">A professional services website for a plumbing business, showcasing services, coverage areas, and easy client contact.</p>
+          </div>
+          <div class="card-footer">Live · Click to visit</div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="https://gittykir.github.io/Nyumbani-restaurant/#menu" target="_blank" rel="noopener" class="project-card fade-up">
+          <div class="card-header">
+            <div class="card-icon">🍽️</div>
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="card-body">
+            <p class="card-category">Food & Hospitality</p>
+            <h3 class="card-name">Nyumbani Restaurant</h3>
+            <p class="card-desc">A warm restaurant website complete with a full menu, ambiance gallery, and reservation prompts to drive foot traffic.</p>
+          </div>
+          <div class="card-footer">Live · Click to visit</div>
+        </a>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact">
+    <section>
+      <div class="contact-info fade-up">
+        <p class="section-label">Get In Touch</p>
+        <h2 class="section-title">Want a website <span>like these?</span></h2>
+        <p>I build clean, mobile-friendly websites for businesses at just <strong style="color:var(--accent)">KES 1,000</strong>. Reach out via WhatsApp to discuss your project or simply give me a call.</p>
+      </div>
+      <div class="contact-actions fade-up">
+        <a href="https://wa.me/254718364571?text=Hi!%20I%20saw%20your%20portfolio%20and%20I'm%20interested%20in%20getting%20a%20website." class="btn btn-whatsapp" target="_blank" rel="noopener">
+          <div class="btn-icon">💬</div>
+          <div class="btn-text">
+            <span>Chat with me</span>
+            <span>WhatsApp</span>
+          </div>
+        </a>
+        <a href="tel:+254718364571" class="btn btn-call">
+          <div class="btn-icon">📞</div>
+          <div class="btn-text">
+            <span>Prefer a call?</span>
+            <span>+254 718 364 571</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    Built with care · <span>KES 1,000</span> per website · © 2026
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
